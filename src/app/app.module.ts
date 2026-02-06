@@ -18,7 +18,7 @@ import { ConfirmDialogComponent } from './shared/confirm-dialog/confirm-dialog.c
 import { ConfirmDownloadDialogComponent } from './shared/confirm-download-dialog/confirm-download-dialog.component';
 import { ConfirmDeleteComponent } from './shared/confirm-delete/confirm-delete.component';
 import { ConfirmCreationComponent } from './shared/confirm-creation/confirm-creation.component';
-import { ConfimLoginErrorComponent } from './shared/confim-login-error/confim-login-error.component';
+import { ConfirmLoginErrorComponent } from './shared/confirm-login-error/confirm-login-error.component';
 
 
 
@@ -38,7 +38,7 @@ import { ConfimLoginErrorComponent } from './shared/confim-login-error/confim-lo
   ],
 
   entryComponents: [ConfirmDialogComponent],
-  declarations: [AppComponent, AdminLayoutComponent, LoginComponent, RegisterComponent, ConfirmDialogComponent, ConfirmDownloadDialogComponent, PaginationComponent, ConfirmDeleteComponent, ConfirmCreationComponent, ConfimLoginErrorComponent],
+  declarations: [AppComponent, AdminLayoutComponent, LoginComponent, RegisterComponent, ConfirmDialogComponent, ConfirmDownloadDialogComponent, PaginationComponent, ConfirmDeleteComponent, ConfirmCreationComponent, ConfirmLoginErrorComponent],
   providers: [],
   bootstrap: [AppComponent]
 })

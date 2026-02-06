@@ -1,11 +1,15 @@
 import { browser, element, by } from 'protractor';
 
 export class LbdFreeAngularcliPage {
-  navigateTo() {
-    return browser.get('/');
+  navigateTo(path: string = '/') {
+    return browser.get(path);
   }
 
-  getParagraphText() {
-    return element(by.css('app-root h1')).getText();
+  getLoginHeadingText() {
+    return element(by.css('h3.heading-section')).getText();
+  }
+
+  getLoginButtonText() {
+    return element(by.buttonText('Ingresar')).getText();
   }
 }
