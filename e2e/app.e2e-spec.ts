@@ -7,8 +7,13 @@ describe('lbd-free-angularcli App', function() {
     page = new LbdFreeAngularcliPage();
   });
 
-  it('should display message saying app works', () => {
-    page.navigateTo();
-    expect(page.getParagraphText()).toEqual('app works!');
+  it('should display login screen heading', () => {
+    page.navigateTo('/login');
+    expect(page.getLoginHeadingText()).toEqual('Iniciar sesión');
+  });
+
+  it('should render login submit button', () => {
+    page.navigateTo('/login');
+    expect(page.getLoginButtonText()).toEqual('Ingresar');
   });
 });
