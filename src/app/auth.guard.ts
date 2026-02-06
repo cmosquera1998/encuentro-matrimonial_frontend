@@ -13,12 +13,13 @@ export class AuthGuard implements CanActivate {
   ) {}
 
   canActivate(): boolean {
-    if (this.authService.isAuthenticated) {
+    if (this.authService.hasValidSession()) {
+      this.authService.isAuthenticated = true;
       return true;
-    } else {
-      this.router.navigate(['/login']);
-      return false;
     }
-  }
 
+    this.authService.isAuthenticated = false;
+    this.router.navigate(['/login']);
+    return false;
+  }
 }
