@@ -5,6 +5,7 @@ import * as XLSX from "xlsx";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDownloadDialogComponent } from "app/shared/confirm-download-dialog/confirm-download-dialog.component";
 import { ConfirmDeleteComponent } from "app/shared/confirm-delete/confirm-delete.component";
+import { environment } from 'environments/environment';
 
 declare interface TableData {
   headerRow: string[];
@@ -54,7 +55,7 @@ export class SacerdotesGridComponent implements OnInit {
 
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/sacerdote/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/sacerdote/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((response) => {
@@ -140,7 +141,7 @@ export class SacerdotesGridComponent implements OnInit {
       }),
     };
     const response = this.http.post(
-      `https://encuentro-matrimonial-backend.herokuapp.com/formacion/sacerdote/delete?id=${params.id}`,
+      `${environment.apiUrl}/formacion/sacerdote/delete?id=${params.id}`,
       {},
       httpOptions
     );
@@ -156,7 +157,7 @@ export class SacerdotesGridComponent implements OnInit {
     const userId = localStorage.getItem("userId");
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/sacerdote/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/sacerdote/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((response) => {
@@ -183,7 +184,7 @@ export class SacerdotesGridComponent implements OnInit {
     let userId = localStorage.getItem("userId");
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/sacerdote/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/sacerdote/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((response) => {
@@ -214,7 +215,7 @@ export class SacerdotesGridComponent implements OnInit {
     let userId = localStorage.getItem("userId");
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/sacerdote/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/sacerdote/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((data) => {

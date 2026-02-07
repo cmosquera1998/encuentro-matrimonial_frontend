@@ -5,6 +5,7 @@ import { Observable } from "rxjs";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDialogComponent } from "app/shared/confirm-dialog/confirm-dialog.component";
 import { ConfirmCreationComponent } from "app/shared/confirm-creation/confirm-creation.component";
+import { environment } from "environments/environment";
 
 @Component({
   selector: "app-nuevoMatrimonio",
@@ -23,7 +24,7 @@ export class NuevoMatrimonioComponent implements OnInit {
     private http: HttpClient,
     private router: Router,
     public dialog: MatDialog
-  ) {}
+  ) { }
 
   ngOnInit() {
     let token = localStorage.getItem("jwt");
@@ -151,7 +152,7 @@ export class NuevoMatrimonioComponent implements OnInit {
     if (this.httpOptions) {
       this.http
         .post(
-          "https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/create",
+          `${environment.apiUrl}/formacion/matrimonio/create`,
           jsonMatrimonio,
           this.httpOptions
         )
@@ -194,7 +195,7 @@ export class NuevoMatrimonioComponent implements OnInit {
   obtenerDatosCiudad(id: string) {
     const params = { id: id };
     let userId = localStorage.getItem("userId");
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getCiudadPaises?id=${userId}`;
+    const url = `${environment.apiUrl}/ubicacion/getCiudadPaises?id=${userId}`;
     const response = this.http.get(url, this.httpOptions);
     return response;
   }
@@ -202,7 +203,7 @@ export class NuevoMatrimonioComponent implements OnInit {
   obtenerDatosPais(): Observable<any> {
     console.log(this.token);
     let userId = localStorage.getItem("userId");
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getPaises?id=${userId}`;
+    const url = `${environment.apiUrl}/ubicacion/getPaises?id=${userId}`;
     return this.http.get(url, this.httpOptions);
   }
 }

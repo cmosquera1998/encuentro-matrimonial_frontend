@@ -5,12 +5,13 @@ import { catchError, map } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmLoginErrorComponent } from 'app/shared/confirm-login-error/confirm-login-error.component';
+import { environment } from 'environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private baseUrl = 'https://encuentro-matrimonial-backend.herokuapp.com';
+  private baseUrl = environment.apiUrl;
   public isAuthenticated = false;
 
   constructor(private http: HttpClient, private router: Router, public dialog: MatDialog) {

@@ -3,8 +3,9 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from 'app/shared/confirm-dialog/confirm-dialog.component'; 
+import { ConfirmDialogComponent } from 'app/shared/confirm-dialog/confirm-dialog.component';
 import { ConfirmCreationComponent } from 'app/shared/confirm-creation/confirm-creation.component';
+import { environment } from 'environments/environment';
 
 
 @Component({
@@ -21,9 +22,9 @@ export class NuevoPrimerPilarComponent implements OnInit {
   selectedCiudad: string;
   selectedPais: string;
 
-  constructor(private http: HttpClient, private router: Router, public dialog: MatDialog) {}
+  constructor(private http: HttpClient, private router: Router, public dialog: MatDialog) { }
 
-  
+
 
   ngOnInit() {
     let token = localStorage.getItem('jwt');
@@ -36,42 +37,42 @@ export class NuevoPrimerPilarComponent implements OnInit {
       })
     };
     // Obtener los datos del país
-  this.obtenerDatosPais().subscribe((data) => {
-    // Obtener la respuesta del JSON
-    const response = data.response;
-    // Obtener el select del HTML
-    const selectPais = document.getElementById('select-pais') as HTMLSelectElement;
+    this.obtenerDatosPais().subscribe((data) => {
+      // Obtener la respuesta del JSON
+      const response = data.response;
+      // Obtener el select del HTML
+      const selectPais = document.getElementById('select-pais') as HTMLSelectElement;
 
-    // Crear un option por cada país en la respuesta del JSON
-    response.forEach((pais: any) => {
-      const option = document.createElement('option');
-      option.value = pais.id;
-      option.text = pais.name;
-      selectPais.appendChild(option);
+      // Crear un option por cada país en la respuesta del JSON
+      response.forEach((pais: any) => {
+        const option = document.createElement('option');
+        option.value = pais.id;
+        option.text = pais.name;
+        selectPais.appendChild(option);
+      });
     });
-  });
   }
 
-  openDialog():void{
-    const dialogRef = this.dialog.open(ConfirmDialogComponent,{
+  openDialog(): void {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: "¿Estás seguro que la informacion ingresada es correcta?"
     });
     dialogRef.afterClosed().subscribe(res => {
       console.log(res);
-      if(res){
+      if (res) {
         this.newPilar();
       }
     })
   }
 
-  openDialogConfirm():void{
-    const dialogRef = this.dialog.open(ConfirmCreationComponent,{
+  openDialogConfirm(): void {
+    const dialogRef = this.dialog.open(ConfirmCreationComponent, {
       data: ""
     });
 
     dialogRef.afterClosed().subscribe(res => {
       console.log(res);
-      if(res){
+      if (res) {
         close;
       }
     })
@@ -101,17 +102,17 @@ export class NuevoPrimerPilarComponent implements OnInit {
     const jsonPrimerPilar = JSON.stringify(newPrimerPilar); // Convertir el objeto en una cadena JSON
     console.log(jsonPrimerPilar);
     console.log(this.httpOptions);
-    
+
     if (this.httpOptions) {
-      this.http.post('https://encuentro-matrimonial-backend.herokuapp.com/pilar/primerPilar/create', jsonPrimerPilar, this.httpOptions)
-      .subscribe(data => {
-        console.log(data);
-        this.openDialogConfirm();
-        this.router.navigate(['/primerPilarGrid']);
-      }, error => {
-        console.error(error);
-      });
-    } else {      
+      this.http.post(`${environment.apiUrl}/pilar/primerPilar/create`, jsonPrimerPilar, this.httpOptions)
+        .subscribe(data => {
+          console.log(data);
+          this.openDialogConfirm();
+          this.router.navigate(['/primerPilarGrid']);
+        }, error => {
+          console.error(error);
+        });
+    } else {
       alert('httpOptions no está definido, intente iniciar sesion nuevamente');
     }
   }
@@ -119,10 +120,10 @@ export class NuevoPrimerPilarComponent implements OnInit {
     this.obtenerDatosCiudad(idPais).subscribe((data: any) => {
       const ciudades = data.response;
       const selectCiudad = document.getElementById('select-ciudad') as HTMLSelectElement;
-  
+
       // Limpiar el select de ciudades
       selectCiudad.innerHTML = '';
-  
+
       // Crear un option por cada ciudad en la respuesta del JSON
       ciudades.forEach((ciudad: any) => {
         const option = document.createElement('option');
@@ -138,16 +139,16 @@ export class NuevoPrimerPilarComponent implements OnInit {
   obtenerDatosCiudad(id: string) {
     const params = { id: id };
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getCiudadPaises?id=${userId}`;
-    const response = this.http.get(url, this.httpOptions); 
-    return response  
+    const url = `${environment.apiUrl}/ubicacion/getCiudadPaises?id=${userId}`;
+    const response = this.http.get(url, this.httpOptions);
+    return response
   }
 
   obtenerDatosPais(): Observable<any> {
     console.log(this.token);
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getPaises?id=${userId}`;
+    const url = `${environment.apiUrl}/ubicacion/getPaises?id=${userId}`;
     return this.http.get(url, this.httpOptions);
   }
-   
+
 }

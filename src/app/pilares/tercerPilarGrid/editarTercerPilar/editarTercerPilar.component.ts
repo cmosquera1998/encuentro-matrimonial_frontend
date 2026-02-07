@@ -3,10 +3,11 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { FormBuilder,  FormGroup,  Validators} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from 'app/shared/confirm-dialog/confirm-dialog.component'; 
+import { ConfirmDialogComponent } from 'app/shared/confirm-dialog/confirm-dialog.component';
 import { ConfirmCreationComponent } from 'app/shared/confirm-creation/confirm-creation.component';
+import { environment } from 'environments/environment';
 
 
 @Component({
@@ -31,7 +32,7 @@ export class EditarTercerPilarComponent implements OnInit {
   fechaCreacion: string;
   rolId: number;
   mostrarBotonGuardar: boolean = false;
-  
+
   constructor(private http: HttpClient, private router: Router, public dialog: MatDialog,
     private activatedRoute: ActivatedRoute, private formBuilder: FormBuilder) {
     this.editarTercerPilarForm = this.formBuilder.group({
@@ -61,10 +62,10 @@ export class EditarTercerPilarComponent implements OnInit {
       })
     };
     const elementId = this.activatedRoute.snapshot.paramMap.get('id');
-    
+
     this.obtenerDatosDelPilar(elementId).subscribe(data => {
       // Asignar los datos del elemento al formulario utilizando setValue()
-   
+
       let fecha = new Date(data.response.fechaCreacion);
       let fechaFormateada = fecha.toISOString().substring(0, 10);
       this.editarTercerPilarForm.controls['fechaCreacion'].setValue(fechaFormateada);
@@ -76,23 +77,23 @@ export class EditarTercerPilarComponent implements OnInit {
 
       const pais = data.response.ciudad.pais;
       const ciudad = data.response.ciudad;
-      
+
       console.log(pais.id)
       this.editarTercerPilarForm.controls['select-pais'].setValue(pais.id);
 
       this.obtenerDatosPais(pais.id).subscribe((data: any) => {
         const paises = data.response;
         const selectPais = document.getElementById('select-pais') as HTMLSelectElement;
-    
+
         selectPais.innerHTML = '';
-    
+
         paises.forEach((pais: any) => {
           const option = document.createElement('option');
           option.value = pais.id;
           option.text = pais.name;
           selectPais.appendChild(option);
         });
-    
+
         // Establecemos el país seleccionado en el select del país
         this.editarTercerPilarForm.controls['select-pais'].setValue(pais.id);
       });
@@ -101,9 +102,9 @@ export class EditarTercerPilarComponent implements OnInit {
         const ciudades = data.response;
         console.log(ciudades);
         const selectCiudad = document.getElementById('select-ciudad') as HTMLSelectElement;
-     
+
         selectCiudad.innerHTML = '';
-    
+
         ciudades.forEach((ciudad: any) => {
           const option = document.createElement('option');
           option.value = ciudad.id;
@@ -111,15 +112,15 @@ export class EditarTercerPilarComponent implements OnInit {
           selectCiudad.appendChild(option);
         });
         selectCiudad.disabled = false;
-    
+
         // Establecemos la ciudad seleccionada en el select de la ciudad
         this.editarTercerPilarForm.controls['select-ciudad'].setValue(ciudad.id);
       });
-      
+
     });
-   
+
   }
- actualizarMostrarBotonGuardar(rol: number): boolean {
+  actualizarMostrarBotonGuardar(rol: number): boolean {
     console.log(rol);
     const mostrarBoton = rol !== 1;
     console.log(mostrarBoton);
@@ -128,37 +129,37 @@ export class EditarTercerPilarComponent implements OnInit {
   obtenerDatosDelPilar(id: string): Observable<any> {
     const params = { id: id };
     console.log(this.token);
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/pilar/tercerPilar/get?id=${params.id}`;
-    const response = this.http.get(url, this.httpOptions); 
+    const url = `${environment.apiUrl}/pilar/tercerPilar/get?id=${params.id}`;
+    const response = this.http.get(url, this.httpOptions);
 
-    return response  
+    return response
   }
 
-  openDialog():void{
-    const dialogRef = this.dialog.open(ConfirmDialogComponent,{
+  openDialog(): void {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: "¿Estás seguro que la informacion ingresada es correcta?"
     });
     dialogRef.afterClosed().subscribe(res => {
       console.log(res);
-      if(res){
+      if (res) {
         this.editarPilar();
       }
     })
   }
 
-  openDialogConfirm():void{
-    const dialogRef = this.dialog.open(ConfirmCreationComponent,{
+  openDialogConfirm(): void {
+    const dialogRef = this.dialog.open(ConfirmCreationComponent, {
       data: ""
     });
 
     dialogRef.afterClosed().subscribe(res => {
       console.log(res);
-      if(res){
+      if (res) {
         close;
       }
     })
   }
-  
+
   editarPilar() {
     const id = this.activatedRoute.snapshot.paramMap.get('id');
     const fecha = (document.getElementById("fechaCreacion") as HTMLInputElement).value;
@@ -188,15 +189,15 @@ export class EditarTercerPilarComponent implements OnInit {
     console.log(this.httpOptions);
 
     if (this.httpOptions) {
-      this.http.post('https://encuentro-matrimonial-backend.herokuapp.com/pilar/tercerPilar/update', jsonTrecerPilar, this.httpOptions)
-      .subscribe(data => {
-        console.log(data);
-        this.openDialogConfirm();
-        this.router.navigate(['/tercerPilarGrid']);
-      }, error => {
-        console.error(error);
-      });
-    } else {      
+      this.http.post(`${environment.apiUrl}/pilar/tercerPilar/update`, jsonTrecerPilar, this.httpOptions)
+        .subscribe(data => {
+          console.log(data);
+          this.openDialogConfirm();
+          this.router.navigate(['/tercerPilarGrid']);
+        }, error => {
+          console.error(error);
+        });
+    } else {
       alert('httpOptions no está definido, intente iniciar sesion nuevamente');
     }
   }
@@ -204,9 +205,9 @@ export class EditarTercerPilarComponent implements OnInit {
     this.obtenerDatosCiudad(idPais).subscribe((data: any) => {
       const ciudades = data.response;
       const selectCiudad = document.getElementById('select-ciudad') as HTMLSelectElement;
-      
+
       selectCiudad.innerHTML = '';
-      
+
       ciudades.forEach((ciudad: any) => {
         const option = document.createElement('option');
         option.value = ciudad.id;
@@ -214,27 +215,27 @@ export class EditarTercerPilarComponent implements OnInit {
         selectCiudad.appendChild(option);
       });
       selectCiudad.disabled = false;
-      
+
       // reiniciar el selector de ciudades
-      this.editarTercerPilarForm.controls['select-ciudad'].reset(); 
-      
+      this.editarTercerPilarForm.controls['select-ciudad'].reset();
+
     });
   }
 
   obtenerDatosCiudad(id: string) {
     const params = { id: id };
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getCiudadPaises?id=${userId}`;
-    const response = this.http.get(url, this.httpOptions); 
-    return response  
+    const url = `${environment.apiUrl}/ubicacion/getCiudadPaises?id=${userId}`;
+    const response = this.http.get(url, this.httpOptions);
+    return response
   }
 
-  obtenerDatosPais(id: string){
+  obtenerDatosPais(id: string) {
     const params = { id: id };
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getPaises?id=${userId}`;
-    const response = this.http.get(url, this.httpOptions); 
+    const url = `${environment.apiUrl}/ubicacion/getPaises?id=${userId}`;
+    const response = this.http.get(url, this.httpOptions);
 
-    return response  
+    return response
   }
 }

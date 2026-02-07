@@ -7,6 +7,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDialogComponent } from "app/shared/confirm-dialog/confirm-dialog.component";
 import { ConfirmCreationComponent } from "app/shared/confirm-creation/confirm-creation.component";
+import { environment } from "environments/environment";
 
 @Component({
   selector: "app-editarMatrimonio",
@@ -176,7 +177,7 @@ export class EditarMatrimonioComponent implements OnInit {
   obtenerMatrimonio(id: string): Observable<any> {
     const params = { id: id };
     console.log(this.token);
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/get?id=${params.id}`;
+    const url = `${environment.apiUrl}/formacion/matrimonio/get?id=${params.id}`;
     const response = this.http.get(url, this.httpOptions);
 
     return response;
@@ -281,7 +282,7 @@ export class EditarMatrimonioComponent implements OnInit {
     if (this.httpOptions) {
       this.http
         .post(
-          "https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/create",
+          `${environment.apiUrl}/formacion/matrimonio/create`,
           jsonMatrimonio,
           this.httpOptions
         )
@@ -325,7 +326,7 @@ export class EditarMatrimonioComponent implements OnInit {
   obtenerDatosCiudad(id: string) {
     const params = { id: id };
     let userId = localStorage.getItem("userId");
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getCiudadPaises?id=${userId}`;
+    const url = `${environment.apiUrl}/ubicacion/getCiudadPaises?id=${userId}`;
     const response = this.http.get(url, this.httpOptions);
     return response;
   }
@@ -333,7 +334,7 @@ export class EditarMatrimonioComponent implements OnInit {
   obtenerDatosPais(id: string) {
     const params = { id: id };
     let userId = localStorage.getItem("userId");
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getPaises?id=${userId}`;
+    const url = `${environment.apiUrl}/ubicacion/getPaises?id=${userId}`;
     const response = this.http.get(url, this.httpOptions);
 
     return response;

@@ -3,11 +3,12 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, catchError, map } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { FormBuilder,  FormGroup,  Validators} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
-import { ConfirmDialogComponent } from 'app/shared/confirm-dialog/confirm-dialog.component'; 
+import { ConfirmDialogComponent } from 'app/shared/confirm-dialog/confirm-dialog.component';
 import { ConfirmCreationComponent } from 'app/shared/confirm-creation/confirm-creation.component';
+import { environment } from 'environments/environment';
 
 
 @Component({
@@ -25,7 +26,7 @@ export class UsuariosEditarComponent implements OnInit {
   response: any;
   datosCargados: boolean;
   @ViewChild('fechaInput') fechaInput: ElementRef;
-  
+
   ciudades: any[]; // Declarar la propiedad 'ciudades'
   paises: any[]; // Declarar la propiedad 'paises'
   selectedCiudad: string;
@@ -55,7 +56,7 @@ export class UsuariosEditarComponent implements OnInit {
     });
   }
   ngOnInit() {
-   
+
     let token = localStorage.getItem('jwt');
     let rolIdString = localStorage.getItem('rolId');
 
@@ -82,69 +83,69 @@ export class UsuariosEditarComponent implements OnInit {
       this.usuariosEditarForm.controls['telefono'].setValue(data.response.telefono);
 
 
-     // Gestion de paises y roles 
-     const pais = data.response.ciudad.pais;
-     const ciudad = data.response.ciudad;
-     const rol = data.response.roles[0].id;
+      // Gestion de paises y roles 
+      const pais = data.response.ciudad.pais;
+      const ciudad = data.response.ciudad;
+      const rol = data.response.roles[0].id;
 
-     this.usuariosEditarForm.controls['select-pais'].setValue(pais.id);
+      this.usuariosEditarForm.controls['select-pais'].setValue(pais.id);
 
-     this.obtenerDatosPais(pais.id).subscribe((data: any) => {
-       const paises = data.response;
-       const selectPais = document.getElementById('select-pais') as HTMLSelectElement;
-   
-       selectPais.innerHTML = '';
-   
-       paises.forEach((pais: any) => {
-         const option = document.createElement('option');
-         option.value = pais.id;
-         option.text = pais.name;
-         selectPais.appendChild(option);
-       });
-   
-       // Establecemos el país seleccionado en el select del país
-       this.usuariosEditarForm.controls['select-pais'].setValue(pais.id);
-     });
+      this.obtenerDatosPais(pais.id).subscribe((data: any) => {
+        const paises = data.response;
+        const selectPais = document.getElementById('select-pais') as HTMLSelectElement;
 
-     this.obtenerDatosCiudad(pais.id).subscribe((data: any) => {
-       const ciudades = data.response;
-       const selectCiudad = document.getElementById('select-ciudad') as HTMLSelectElement;
-    
-       selectCiudad.innerHTML = '';
-   
-       ciudades.forEach((ciudad: any) => {
-         const option = document.createElement('option');
-         option.value = ciudad.id;
-         option.text = ciudad.name;
-         selectCiudad.appendChild(option);
-       });
-       selectCiudad.disabled = false;
-   
-       // Establecemos la ciudad seleccionada en el select de la ciudad
-       this.usuariosEditarForm.controls['select-ciudad'].setValue(ciudad.id);
-     });
-     
-    this.obtenerDatosRol().subscribe((data: any) => {
+        selectPais.innerHTML = '';
+
+        paises.forEach((pais: any) => {
+          const option = document.createElement('option');
+          option.value = pais.id;
+          option.text = pais.name;
+          selectPais.appendChild(option);
+        });
+
+        // Establecemos el país seleccionado en el select del país
+        this.usuariosEditarForm.controls['select-pais'].setValue(pais.id);
+      });
+
+      this.obtenerDatosCiudad(pais.id).subscribe((data: any) => {
+        const ciudades = data.response;
+        const selectCiudad = document.getElementById('select-ciudad') as HTMLSelectElement;
+
+        selectCiudad.innerHTML = '';
+
+        ciudades.forEach((ciudad: any) => {
+          const option = document.createElement('option');
+          option.value = ciudad.id;
+          option.text = ciudad.name;
+          selectCiudad.appendChild(option);
+        });
+        selectCiudad.disabled = false;
+
+        // Establecemos la ciudad seleccionada en el select de la ciudad
+        this.usuariosEditarForm.controls['select-ciudad'].setValue(ciudad.id);
+      });
+
+      this.obtenerDatosRol().subscribe((data: any) => {
         const roles = data.response;
         const selectRol = document.getElementById('select-rol') as HTMLSelectElement;
-    
+
         selectRol.innerHTML = '';
-    
+
         roles.forEach((rol: any) => {
-            const option = document.createElement('option');
-            option.value = rol.id;
-            option.text = rol.name;
-            selectRol.appendChild(option);
+          const option = document.createElement('option');
+          option.value = rol.id;
+          option.text = rol.name;
+          selectRol.appendChild(option);
         });
         this.usuariosEditarForm.controls['select-rol'].setValue(rol);
-    });
+      });
 
     });
   }
   obtenerDatosUsuario(id: string): Observable<any> {
     const params = { id: id };
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/user/get?id=${params.id}`;
-    const response = this.http.get(url, this.httpOptions); 
+    const url = `${environment.apiUrl}/user/get?id=${params.id}`;
+    const response = this.http.get(url, this.httpOptions);
     return response.pipe(
       map((data: any) => {
         return data;
@@ -153,28 +154,28 @@ export class UsuariosEditarComponent implements OnInit {
         console.error(error);
         throw error;
       })
-    );  
+    );
   }
 
-  openDialog():void{
-    const dialogRef = this.dialog.open(ConfirmDialogComponent,{
+  openDialog(): void {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: "¿Estás seguro que la informacion ingresada es correcta?"
     });
     dialogRef.afterClosed().subscribe(res => {
-      if(res){
+      if (res) {
         this.editarUsuario();
       }
     })
   }
 
-  openDialogConfirm():void{
-    const dialogRef = this.dialog.open(ConfirmCreationComponent,{
+  openDialogConfirm(): void {
+    const dialogRef = this.dialog.open(ConfirmCreationComponent, {
       data: ""
     });
 
     dialogRef.afterClosed().subscribe(res => {
       console.log(res);
-      if(res){
+      if (res) {
         close;
       }
     })
@@ -210,7 +211,7 @@ export class UsuariosEditarComponent implements OnInit {
       state,
       roles: [
         {
-        id: rolSeleccionado,
+          id: rolSeleccionado,
         }
       ],
       ciudad: {
@@ -221,13 +222,13 @@ export class UsuariosEditarComponent implements OnInit {
     const nuevoUsuario = JSON.stringify(jsonUsuario); // Convertir el objeto en una cadena JSON
 
     if (this.httpOptions) {
-      this.http.post('https://encuentro-matrimonial-backend.herokuapp.com/user/updateUsuario', nuevoUsuario, this.httpOptions)
-      .subscribe(data => {
-        this.openDialogConfirm();
-        this.router.navigate(['/usuariosGrid']);
-      }, error => {
-        console.error(error);
-      });
+      this.http.post(`${environment.apiUrl}/user/updateUsuario`, nuevoUsuario, this.httpOptions)
+        .subscribe(data => {
+          this.openDialogConfirm();
+          this.router.navigate(['/usuariosGrid']);
+        }, error => {
+          console.error(error);
+        });
     } else {
       alert('httpOptions no está definido, intente iniciar sesion nuevamente');
     }
@@ -236,9 +237,9 @@ export class UsuariosEditarComponent implements OnInit {
     this.obtenerDatosCiudad(idPais).subscribe((data: any) => {
       const ciudades = data.response;
       const selectCiudad = document.getElementById('select-ciudad') as HTMLSelectElement;
-      
+
       selectCiudad.innerHTML = '';
-      
+
       ciudades.forEach((ciudad: any) => {
         const option = document.createElement('option');
         option.value = ciudad.id;
@@ -246,31 +247,31 @@ export class UsuariosEditarComponent implements OnInit {
         selectCiudad.appendChild(option);
       });
       selectCiudad.disabled = false;
-      
+
       // reiniciar el selector de ciudades
-      this.usuariosEditarForm.controls['select-ciudad'].reset(); 
-      
+      this.usuariosEditarForm.controls['select-ciudad'].reset();
+
     });
   }
 
   obtenerDatosCiudad(id: string) {
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getCiudadPaises?id=${userId}`;
-    const response = this.http.get(url, this.httpOptions); 
-    return response  
+    const url = `${environment.apiUrl}/ubicacion/getCiudadPaises?id=${userId}`;
+    const response = this.http.get(url, this.httpOptions);
+    return response
   }
 
-  obtenerDatosPais(id: string){
+  obtenerDatosPais(id: string) {
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/ubicacion/getPaises?id=${userId}`;
-    const response = this.http.get(url, this.httpOptions); 
-    return response  
+    const url = `${environment.apiUrl}/ubicacion/getPaises?id=${userId}`;
+    const response = this.http.get(url, this.httpOptions);
+    return response
   }
 
-  obtenerDatosRol(){
+  obtenerDatosRol() {
     let userId = localStorage.getItem('userId');
-    const url = `https://encuentro-matrimonial-backend.herokuapp.com/rol/getRoles?id=${userId}`;
-    const response = this.http.get(url, this.httpOptions); 
-    return response  
+    const url = `${environment.apiUrl}/rol/getRoles?id=${userId}`;
+    const response = this.http.get(url, this.httpOptions);
+    return response
   }
 }

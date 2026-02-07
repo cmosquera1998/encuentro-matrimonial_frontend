@@ -5,6 +5,7 @@ import * as XLSX from "xlsx";
 import { MatDialog } from "@angular/material/dialog";
 import { ConfirmDownloadDialogComponent } from "app/shared/confirm-download-dialog/confirm-download-dialog.component";
 import { ConfirmDeleteComponent } from "app/shared/confirm-delete/confirm-delete.component";
+import { environment } from "environments/environment";
 
 declare interface TableData {
   headerRow: string[];
@@ -52,7 +53,7 @@ export class MatrimoniosGridComponent implements OnInit {
 
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/matrimonio/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((response) => {
@@ -140,7 +141,7 @@ export class MatrimoniosGridComponent implements OnInit {
       }),
     };
     const response = this.http.post(
-      `https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/delete?id=${params.id}`,
+      `${environment.apiUrl}/formacion/matrimonio/delete?id=${params.id}`,
       {},
       httpOptions
     );
@@ -156,7 +157,7 @@ export class MatrimoniosGridComponent implements OnInit {
 
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/matrimonio/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((response) => {
@@ -184,7 +185,7 @@ export class MatrimoniosGridComponent implements OnInit {
     let userId = localStorage.getItem("userId");
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/matrimonio/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((response) => {
@@ -216,7 +217,7 @@ export class MatrimoniosGridComponent implements OnInit {
     // Realizar la consulta y obtener los datos en un arreglo
     this.http
       .get(
-        `https://encuentro-matrimonial-backend.herokuapp.com/formacion/matrimonio/getAll?id=${userId}`,
+        `${environment.apiUrl}/formacion/matrimonio/getAll?id=${userId}`,
         this.httpOptions
       )
       .subscribe((data) => {

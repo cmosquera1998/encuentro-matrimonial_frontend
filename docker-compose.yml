@@ -1,0 +1,8 @@
+services:
+  angular-app:
+    build: .
+    container_name: angular_legacy_app
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=production
